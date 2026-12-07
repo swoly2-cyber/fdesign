@@ -1,0 +1,96 @@
+<!doctype>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FDOrçamento — Orçamentos pela imagem</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">FD</span><span>FDOrçamento</span></div>
+    <button class="btn ghost" id="btnNovo" type="button">Novo orçamento</button>
+  </header>
+
+  <main class="layout">
+    <aside class="panel project-panel">
+      <h2>Projeto</h2>
+      <label class="upload" id="dropzone">
+        <input id="imagem" type="file" accept="image/*" multiple hidden>
+        <span class="upload-icon">＋</span>
+        <strong>Adicionar imagens</strong>
+        <small>PNG, JPG ou WEBP</small>
+      </label>
+      <div id="galeria" class="gallery"></div>
+
+      <div class="form-grid">
+        <label>Número do orçamento<input id="numero" type="text" value="ORC-0001"></label>
+        <label>Data<input id="data" type="date"></label>
+      </div>
+
+      <h3>Cliente</h3>
+      <div class="form-grid">
+        <label>Nome / Empresa<input id="cliente" type="text" placeholder="Nome do cliente"></label>
+        <label>Telefone<input id="telefone" type="text" placeholder="(00) 00000-0000"></label>
+      </div>
+      <label>Endereço<input id="endereco" type="text" placeholder="Rua, número, cidade"></label>
+
+      <h3>Projeto</h3>
+      <label>Título<input id="titulo" type="text" placeholder="Ex.: Luminária vertical de piso"></label>
+      <label>Observações<textarea id="observacoes" rows="4" placeholder="Prazo, instalação, acabamento, condições..."></textarea></label>
+
+      <div class="form-grid compact">
+        <label>Validade (dias)<input id="validade" type="number" min="0" value="15"></label>
+        <label>Desconto (R$)<input id="desconto" type="number" min="0" step="0.01" value="0"></label>
+      </div>
+    </aside>
+
+    <section class="panel document-panel">
+      <div class="document-head">
+        <div>
+          <p class="eyebrow">ORÇAMENTO</p>
+          <h1 id="previewTitulo">Novo projeto</h1>
+        </div>
+        <div class="document-meta">
+          <span id="previewNumero">ORC-0001</span>
+          <strong id="previewData">--/--/----</strong>
+        </div>
+      </div>
+
+      <div class="section-title">
+        <h2>Itens</h2>
+        <button class="btn primary" id="btnAdicionar" type="button">+ Adicionar item</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Descrição</th><th>Qtd.</th><th>Unidade</th><th>Preço unit.</th><th>Total</th><th></th></tr></thead>
+          <tbody id="itens"></tbody>
+        </table>
+      </div>
+
+      <div class="totals">
+        <div class="totals-line"><span>Subtotal</span><strong id="subtotal">R$ 0,00</strong></div>
+        <div class="totals-line"><span>Desconto</span><strong id="previewDesconto">R$ 0,00</strong></div>
+        <div class="totals-line grand"><span>Total</span><strong id="total">R$ 0,00</strong></div>
+        <button class="btn print" id="btnImprimir" type="button">Gerar PDF / imprimir</button>
+      </div>
+    </section>
+  </main>
+
+  <template id="itemTemplate">
+    <tr>
+      <td><input class="item-desc" type="text" placeholder="Ex.: Estrutura em metalon 25×25"></td>
+      <td><input class="item-qtd" type="number" min="0" step="0.01" value="1"></td>
+      <td><input class="item-un" type="text" value="un"></td>
+      <td><input class="item-preco" type="number" min="0" step="0.01" value="0"></td>
+      <td class="item-total">R$ 0,00</td>
+      <td><button class="remove" type="button" title="Remover">×</button></td>
+    </tr>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
